@@ -17,5 +17,5 @@ def search():
     q = request.args.get('q', '')
     if len(q) > 100:
         return jsonify(error='Query too long'), 400
-    sql = f"SELECT id, name, price_cents FROM products WHERE name LIKE '%{q}%' ORDER BY id"
-    return jsonify([dict(row) for row in db().execute(sql)])
+    sql = "SELECT id, name, price_cents FROM products WHERE name LIKE ? ORDER BY id"
+    return jsonify([dict(row) for row in db().execute(sql, (f"%{q}%",))])

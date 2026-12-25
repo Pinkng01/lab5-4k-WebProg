@@ -15,7 +15,7 @@ def orders():
 @bp.get('/api/orders/<int:order_id>')
 @authenticated
 def order(order_id):
-    row = db().execute('SELECT * FROM orders WHERE id = ?', (order_id,)).fetchone()
+    row = db().execute('SELECT * FROM orders WHERE id = ? AND user_id = ?', (order_id, g.user_id)).fetchone()
     if row is None:
         return jsonify(error='Order not found'), 404
     return jsonify(dict(row))

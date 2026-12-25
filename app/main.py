@@ -14,6 +14,12 @@ def create_app(config=None):
     for blueprint in (auth.bp, products.bp, orders.bp):
         app.register_blueprint(blueprint)
 
+    @app.after_request
+    def security_headers(response):
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+        response.headers['Cross-Origin-Resource-Policy'] = 'same-origin'
+        return response
+
     @app.get('/health')
     def health():
         db().execute('SELECT 1')

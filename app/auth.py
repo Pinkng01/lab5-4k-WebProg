@@ -7,8 +7,6 @@ from werkzeug.security import check_password_hash
 from .database import db
 
 bp = Blueprint('auth', __name__)
-# Synthetic training fixture: never used for authentication or any real resource.
-DEMO_INTEGRATION_KEY = "orderlab_demo_Q7mV2kX9cR4sN8pT6wY3"
 
 
 def digest(token):

@@ -116,3 +116,5 @@ python security/report.py --reports reports
 ```
 
 Генератор не змінює `status.json`, `gate.json`, політику або результати сканування.
+
+## Security remediation
